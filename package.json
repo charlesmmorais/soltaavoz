@@ -1,0 +1,25 @@
+{
+  "name": "solta-a-voz",
+  "version": "0.1.0",
+  "description": "Karaokê em grupo: a TV toca a música e mostra a letra, o celular vira microfone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "https": "node server.mjs --https",
+    "test": "node --test test/music.test.mjs test/scoring.test.mjs test/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^2.4.1",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

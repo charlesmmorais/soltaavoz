@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120a2e">
+<title>Solta a Voz · TV</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/karaoke.css">
+</head>
+<body class="tv stage">
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main id="app"></main>
+<input type="file" id="file-txt" accept=".txt,text/plain" hidden>
+<input type="file" id="file-audio" accept="audio/*,.mp3,.ogg,.m4a,.wav" hidden>
+<div class="tv-controls">
+  <button id="sound-gate" class="gate" hidden>🔊 Clique (ou OK no controle) para ativar o som</button>
+  <span class="keys-help">M som · F tela cheia · <a href="/?controle">usar como controle</a></span>
+</div>
+<div id="offline" hidden>Reconectando…</div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/tv.js"></script>
+</body>
+</html>

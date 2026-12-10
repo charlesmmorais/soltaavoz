@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a2e">
+<meta name="description" content="Solta a Voz: karaokê em grupo com a TV como palco e o celular como microfone.">
+<title>Solta a Voz</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/karaoke.css">
+</head>
+<body class="phone stage">
+<div class="aurora" aria-hidden="true"></div>
+<header class="bar">
+  <span class="brand"><span class="brand-dot"></span>Solta a Voz</span>
+  <span class="bar-right"><span id="room-chip"></span><button id="mute" class="icon-btn" aria-label="Som">🔊</button></span>
+</header>
+<main id="app" aria-live="polite"></main>
+<div id="offline" hidden>Reconectando…</div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/phone.js"></script>
+</body>
+</html>
