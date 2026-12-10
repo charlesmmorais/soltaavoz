@@ -1,4 +1,4 @@
-app = 'solta-a-voz'
+app = 'soltaavoz'
 primary_region = 'gru'
 
 [env]

@@ -6,7 +6,7 @@ Irmão do [Gira Letra](https://github.com/charlesmmorais/giraletra) e do [Magnat
 
 ## Como jogar
 
-1. Abra o endereço do jogo na TV ou no computador (ex.: `solta-a-voz.fly.dev`). Telas grandes viram o palco automaticamente.
+1. Abra o endereço do jogo na TV ou no computador (ex.: `soltaavoz.fly.dev`). Telas grandes viram o palco automaticamente.
 2. Nos celulares, escaneie o QR code. O primeiro a entrar vira o **anfitrião 👑**.
 3. Até **duas pessoas** tocam em **🎤 Quero cantar**. O anfitrião escolhe a música, a dificuldade e se a **voz guia** toca junto.
 4. Quem vai cantar toca em **📏 Calibrar atraso** uma vez: a TV toca bipes e o celular mede o atraso do som.
@@ -56,7 +56,7 @@ Sem TV, o celular do anfitrião toca o acompanhamento.
 
 ```bash
 fly auth login
-fly apps create solta-a-voz
+fly apps create soltaavoz
 fly deploy --ha=false
 ```
 
