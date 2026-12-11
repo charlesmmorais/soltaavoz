@@ -23,7 +23,7 @@ Irmão do [Gira Letra](https://github.com/charlesmmorais/giraletra) e do [Magnat
 
 ## Músicas
 
-**Catálogo embutido (funciona em qualquer lugar):** melodias e letras em domínio público, com acompanhamento sintetizado (bateria leve, baixo, acordes e voz guia opcional):
+**Catálogo embutido (funciona em qualquer lugar):** melodias e letras em domínio público, tocadas por uma banda virtual com arranjo próprio para cada uma: ninar (piano e caixinha de música), folk (violão e sinos), country (banjo e baixo alternado), valsa (harpa e cordas) e pop-rock (bateria completa e piano elétrico). Tem reverberação de sala, compressor e voz guia opcional:
 
 | Música | Origem |
 |---|---|
