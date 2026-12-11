@@ -7,7 +7,7 @@ import { parseNotation } from './music.mjs';
 const DEFS = [
   {
     id: 'estrelinha', title: 'Brilha, Brilha, Estrelinha', artist: 'Cantiga popular', emoji: '⭐', colors: ['#3b2bb8', '#ffd166'],
-    credit: 'Melodia tradicional francesa (séc. XVIII); letra popular brasileira', level: 'Fácil', key: 'C', bpm: 100, meter: 4,
+    credit: 'Melodia tradicional francesa (séc. XVIII); letra popular brasileira', level: 'Fácil', key: 'C', bpm: 100, meter: 4, style: 'ninar',
     lines: [
       'C4:1:Bri- C4:1:lha, G4:1:bri- G4:1:lha, A4:1:es- A4:1:tre- G4:1:li- G4:1:nha,',
       'F4:1:Que- F4:1:ro E4:1:ver E4:1:vo- D4:1:cê D4:1:bri- *C4:2:lhar',
@@ -19,7 +19,7 @@ const DEFS = [
   },
   {
     id: 'frei-martinho', title: 'Frei Martinho', artist: 'Cantiga popular', emoji: '🔔', colors: ['#0f7c6f', '#7ee3c8'],
-    credit: 'Melodia tradicional francesa (Frère Jacques); versão popular em português', level: 'Fácil', key: 'C', bpm: 104, meter: 4,
+    credit: 'Melodia tradicional francesa (Frère Jacques); versão popular em português', level: 'Fácil', key: 'C', bpm: 104, meter: 4, style: 'folk',
     lines: [
       'C4:1:Frei D4:1:Mar- E4:1:ti- C4:1:nho, C4:1:Frei D4:1:Mar- E4:1:ti- C4:1:nho,',
       'E4:1:dor- F4:1:mes *G4:2:tu? E4:1:dor- F4:1:mes *G4:2:tu?',
@@ -29,7 +29,7 @@ const DEFS = [
   },
   {
     id: 'seu-lobato', title: 'Seu Lobato', artist: 'Cantiga popular', emoji: '🦆', colors: ['#c2337a', '#ffb36b'],
-    credit: 'Melodia tradicional (Old MacDonald); versão popular brasileira', level: 'Médio', key: 'G', bpm: 116, meter: 4,
+    credit: 'Melodia tradicional (Old MacDonald); versão popular brasileira', level: 'Médio', key: 'G', bpm: 116, meter: 4, style: 'country',
     lines: [
       'G4:1:Seu G4:1:Lo- G4:1:ba- D4:1:to E4:1:ti- E4:1:nha_um D4:1:sí- D4:1:tio,',
       'B4:1:i- B4:1:a, A4:1:i- A4:1:a, *G4:2:ô! R:1',
@@ -43,7 +43,7 @@ const DEFS = [
   },
   {
     id: 'noite-feliz', title: 'Noite Feliz', artist: 'Franz Gruber', emoji: '🌙', colors: ['#1b2a6b', '#9fc6ff'],
-    credit: 'Melodia de Franz Gruber (1818); letra em português de Pedro Sinzig — domínio público', level: 'Difícil', key: 'C', bpm: 104, meter: 3,
+    credit: 'Melodia de Franz Gruber (1818); letra em português de Pedro Sinzig — domínio público', level: 'Difícil', key: 'C', bpm: 104, meter: 3, style: 'valsa',
     lines: [
       'G4:1.5:Noi- A4:0.5:te G4:1:fe- E4:3:liz! G4:1.5:Noi- A4:0.5:te G4:1:fe- E4:3:liz!',
       'D5:2:Ó D5:1:Se- B4:3:nhor, C5:2:Deus C5:1:de_a- G4:3:mor,',
@@ -55,7 +55,7 @@ const DEFS = [
   },
   {
     id: 'hino-solta-a-voz', title: 'Hino do Solta a Voz', artist: 'Beethoven + Solta a Voz', emoji: '🎤', colors: ['#7c5cff', '#ff6b8b'],
-    credit: 'Melodia da Ode à Alegria, de Beethoven (1824), domínio público; letra original do Solta a Voz', level: 'Médio', key: 'C', bpm: 112, meter: 4,
+    credit: 'Melodia da Ode à Alegria, de Beethoven (1824), domínio público; letra original do Solta a Voz', level: 'Médio', key: 'C', bpm: 112, meter: 4, style: 'pop',
     lines: [
       'E4:1:Che- E4:1:gou F4:1:a G4:1:ho- G4:1:ra, F4:1:pe- E4:1:gue D4:1:o C4:1:mi- C4:1:cro- D4:1:fo- E4:1:ne E4:1.5:e D4:0.5:can- D4:2:te!',
       'E4:1:Sol- E4:1:ta F4:1:a G4:1:voz G4:1:que F4:1:a E4:1:ga- D4:1:le- C4:1:ra C4:1:ja- D4:1:mais E4:1:vai D4:1.5:es- C4:0.5:que- *C4:2:cer!',

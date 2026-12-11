@@ -76,3 +76,28 @@ test('detector de afinação (YIN) acerta vozes sintéticas', () => {
   const noise = Float32Array.from({ length: 2048 }, () => Math.random() - 0.5);
   assert.equal(detectPitch(noise, 48000).hz, null, 'ruído');
 });
+
+test('banda virtual: cada música tem arranjo próprio, em tempo e no tom', async () => {
+  const { arrange, INSTRUMENTS } = await import('../public/shared/synth.mjs');
+  const styles = new Set();
+  for (const s of SONGS) {
+    assert.ok(s.style, `${s.title}: sem estilo`);
+    styles.add(s.style);
+    const ev = arrange(s);
+    const used = new Set(ev.map(e => e.i));
+    assert.ok(used.size >= 5, `${s.title}: só ${[...used]}`);
+    assert.ok(ev.every(e => INSTRUMENTS.includes(e.i)), `${s.title}: instrumento desconhecido`);
+    assert.ok(ev.every(e => e.t >= 0 && e.t * 1000 < s.duration + 500 && e.v > 0 && e.v <= 1), `${s.title}: evento fora do tempo`);
+    assert.ok(ev.filter(e => e.i === 'sticks').length === s.meter, `${s.title}: contagem`);
+    // Notas da banda (fora a introdução) pertencem ao acorde da hora.
+    for (const e of ev.filter(e => e.m != null && e.t * 1000 >= s.gap + 50 && e.t * 1000 < s.chords.at(-1).end - 50)) {
+      const c = s.chords.find(c => e.t * 1000 + 20 >= c.start && e.t * 1000 + 20 < c.end);
+      const pcs = [c.root, (c.root + (c.quality === 'maj' ? 4 : 3)) % 12, (c.root + 7) % 12];
+      assert.ok(pcs.includes(((e.m % 12) + 12) % 12), `${s.title}: ${e.i} ${e.m} fora de ${c.root}${c.quality}`);
+    }
+    const lead = arrange(s, { guide: true }).filter(e => e.i === 'lead');
+    assert.equal(lead.length, s.notes.length);
+    assert.deepEqual(arrange(s).map(e => e.t), ev.map(e => e.t), 'arranjo deve ser determinístico');
+  }
+  assert.equal(styles.size, SONGS.length, 'um estilo por música');
+});

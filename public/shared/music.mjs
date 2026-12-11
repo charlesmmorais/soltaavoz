@@ -38,7 +38,7 @@ export function parseNotation(def) {
     if (notes.length > from) lines.push({ from, to: notes.length });
   });
   return finalize({
-    id: def.id, title: def.title, artist: def.artist, credit: def.credit, bpm: def.bpm, meter: def.meter, key: def.key, gap,
+    id: def.id, title: def.title, artist: def.artist, credit: def.credit, bpm: def.bpm, meter: def.meter, key: def.key, style: def.style, gap,
     beats: t, notes, lines, synth: true, chords: chordsFor(def, notes, gap, t),
   });
 }
